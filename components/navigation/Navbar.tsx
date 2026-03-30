@@ -16,7 +16,10 @@ type NavbarProps = {
 export default async function Navbar({ showCategories = false }: NavbarProps) {
     // Fetch de categorías solo si las necesitamos (optimización)
     const categories = showCategories
-        ? await prisma.category.findMany({ orderBy: { id: 'asc' } })
+        ? await prisma.category.findMany({
+              orderBy: { id: 'asc' },
+              distinct: ['slug'],   // defensa contra seeds duplicados
+          })
         : []
 
     return (
