@@ -22,25 +22,28 @@ export default async function Navbar({ showCategories = false }: NavbarProps) {
         // bg-brand-dark = #1E293B (slate-800) — color corporativo FOODTRACK
         <header className="bg-brand-dark sticky top-0 z-50 shadow-md">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
+                {/* Grid de 3 columnas: logo | categorías centradas | menú usuario.
+                    Con grid-cols-[auto_1fr_auto] el centro siempre queda alineado
+                    al eje de la página, independientemente de las anchuras laterales. */}
+                <div className="grid grid-cols-[auto_1fr_auto] items-center h-16 gap-4">
 
-                    {/* Logo — siempre visible */}
+                    {/* Col 1: Logo */}
                     <Link
                         href="/"
-                        className="flex items-center gap-2 text-white font-black text-xl"
+                        className="flex items-center gap-2 text-white font-black text-xl shrink-0"
                     >
                         <span className="text-brand-primary text-2xl">🍔</span>
                         <span>FOODTRACK</span>
                     </Link>
 
-                    {/* Tabs de categorías — solo en páginas de pedido */}
-                    {showCategories && (
-                        <div className="flex-1 flex justify-center px-8">
+                    {/* Col 2: Tabs de categorías centradas — solo en páginas de pedido */}
+                    <div className="flex justify-center min-w-0">
+                        {showCategories && (
                             <NavbarCategories categories={categories} />
-                        </div>
-                    )}
+                        )}
+                    </div>
 
-                    {/* Menú de usuario (login/logout/nombre) — client component */}
+                    {/* Col 3: Menú de usuario */}
                     <UserMenu />
                 </div>
             </div>
