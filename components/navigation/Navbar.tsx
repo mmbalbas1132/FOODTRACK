@@ -6,6 +6,7 @@ import { prisma } from '@/src/lib/prisma'
 import NavbarCategories from './NavbarCategories'
 import UserMenu from './UserMenu'
 import MobileMenu from './MobileMenu'
+import ThemeToggle from './ThemeToggle'
 
 // showCategories permite usar el mismo Navbar en la landing (sin tabs)
 // y en las páginas de pedido (con tabs de categorías)
@@ -57,8 +58,11 @@ export default async function Navbar({ showCategories = false }: NavbarProps) {
                         )}
                     </div>
 
-                    {/* Col 3: Menú de usuario */}
-                    <UserMenu />
+                    {/* Col 3: Menú de usuario + toggle de tema */}
+                    <div className="flex items-center gap-1">
+                        <ThemeToggle />
+                        <UserMenu />
+                    </div>
                 </div>
             </div>
         </header>

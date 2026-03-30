@@ -1,6 +1,9 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  // El modo oscuro se activa añadiendo la clase 'dark' al elemento <html>.
+  // next-themes gestiona este toggle automáticamente.
+  darkMode: 'class',
   // Archivos donde Tailwind busca clases para incluir en el bundle final.
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",

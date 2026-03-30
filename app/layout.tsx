@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
+import { ThemeProvider } from "next-themes";
 
 // En Next.js 14 Geist se importa desde su paquete propio (npm install geist).
 // GeistSans.variable expone --font-sans que globals.css aplica con @apply font-sans.
@@ -18,14 +19,17 @@ export default function RootLayout({
 }>) {
   return (
     // lang="es" para accesibilidad y SEO correcto.
-    <html lang="es" className={GeistSans.variable}>
-      {/* SessionProvider hace disponible useSession() en toda la app.
-          Es un Context Provider que sincroniza el estado de sesión de NextAuth
-          entre todos los Client Components sin necesidad de prop drilling. */}
+    // suppressHydrationWarning es necesario para next-themes: evita el error de
+    // hidratación causado por que la clase 'dark' se añade en el cliente.
+    <html lang="es" className={GeistSans.variable} suppressHydrationWarning>
+      {/* ThemeProvider gestiona la clase dark/light en <html>.
+          SessionProvider hace disponible useSession() en toda la app. */}
       <body>
-        <SessionProvider>
-          {children}
-        </SessionProvider>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <SessionProvider>
+            {children}
+          </SessionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

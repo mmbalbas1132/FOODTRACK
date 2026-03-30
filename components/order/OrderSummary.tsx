@@ -40,8 +40,8 @@ export default function OrderSummary() {
   }
 
   return (
-    <aside className="w-full md:w-64 lg:w-96 shrink-0 p-5 bg-white border-t md:border-t-0 md:border-l border-gray-200 md:h-screen md:overflow-y-auto">
-        <h1 className="text-4xl text-center font-black">Mi Pedido</h1>
+    <aside className="w-full md:w-64 lg:w-96 shrink-0 p-5 bg-white dark:bg-slate-800 border-t md:border-t-0 md:border-l border-gray-200 dark:border-slate-700 md:h-screen md:overflow-y-auto">
+        <h1 className="text-4xl text-center font-black dark:text-white">Mi Pedido</h1>
 
         {order.length === 0 ? <p className="text-center my-10">El pedido esta vacio</p> : (
           <div className="mt-5">
