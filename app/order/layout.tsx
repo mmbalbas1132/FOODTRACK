@@ -17,7 +17,7 @@ export default function OrderLayout({
 
             {/* Contenido principal + panel de resumen del pedido.
                 En móvil se apila verticalmente; en md+ se muestra en fila. */}
-            <div className="flex flex-col md:flex-row min-h-[calc(100vh-4rem)]">
+            <div className="flex flex-col md:flex-row min-h-[calc(100vh-4rem)] mt-16">
                 <main className="flex-1 overflow-y-auto p-5 bg-gray-50">
                     {children}
                 </main>

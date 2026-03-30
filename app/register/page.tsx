@@ -39,7 +39,7 @@ export default function RegisterPage() {
     const fieldError = (field: string) => errors[field]?.[0]
 
     return (
-        <div className="min-h-screen bg-brand-light flex flex-col">
+        <div className="min-h-screen bg-brand-light flex flex-col pt-16">
             <Navbar />
 
             <div className="flex-1 flex items-center justify-center px-4 py-12">

@@ -6,7 +6,7 @@ import Navbar from '@/components/navigation/Navbar'
 
 export default function LandingPage() {
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col pt-16">
             {/* Navbar sin tabs de categorías (showCategories=false por defecto) */}
             <Navbar />
 

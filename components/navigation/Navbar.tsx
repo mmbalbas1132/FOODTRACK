@@ -24,7 +24,7 @@ export default async function Navbar({ showCategories = false }: NavbarProps) {
 
     return (
         // bg-brand-dark = #1E293B (slate-800) — color corporativo FOODTRACK
-        <header className="bg-brand-dark sticky top-0 z-50 shadow-md">
+        <header className="bg-brand-dark fixed top-0 z-50 w-full shadow-md">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Grid de 3 columnas: logo | categorías centradas | menú usuario.
                     Con grid-cols-[auto_1fr_auto] el centro siempre queda alineado
