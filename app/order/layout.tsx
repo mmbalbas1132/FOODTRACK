@@ -15,13 +15,14 @@ export default function OrderLayout({
             {/* Navbar con tabs de categorías — showCategories=true activa el fetch en BD */}
             <Navbar showCategories />
 
-            {/* Contenido principal + panel de resumen del pedido */}
-            <div className="flex min-h-[calc(100vh-4rem)]">
+            {/* Contenido principal + panel de resumen del pedido.
+                En móvil se apila verticalmente; en md+ se muestra en fila. */}
+            <div className="flex flex-col md:flex-row min-h-[calc(100vh-4rem)]">
                 <main className="flex-1 overflow-y-auto p-5 bg-gray-50">
                     {children}
                 </main>
 
-                {/* OrderSummary: panel derecho con el carrito del cliente */}
+                {/* OrderSummary: panel lateral derecho con el carrito del cliente */}
                 <OrderSummary />
             </div>
 
