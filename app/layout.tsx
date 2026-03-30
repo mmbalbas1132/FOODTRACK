@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Geist } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Quisco Next.js con App Router y Prisma",
-  description: "Quisco Next.js con App Router y Prisma",
+  title: "FOODTRACK - Sistema de Pedidos",
+  description: "Sistema de pedidos para food trucks y restaurantes",
 };
 
 export default function RootLayout({
@@ -15,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es" className={cn("font-sans", geist.variable)}>
       <body className={`${inter.className} bg-gray-100`}>{children}</body>
     </html>
   );
