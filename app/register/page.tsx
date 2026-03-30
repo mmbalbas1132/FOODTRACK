@@ -64,8 +64,8 @@ export default function RegisterPage() {
                                 <input
                                     id="name" name="name" type="text" required
                                     placeholder="Juan García"
-                                    className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
-                                        ${fieldError('name') ? 'border-red-400 dark:border-red-500' : 'border-gray-300 dark:border-slate-600'}`}
+                                    className={`w-full px-4 py-3 border rounded-lg bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
+                                        ${fieldError('name') ? 'border-red-400 dark:border-red-500' : 'border-gray-400 dark:border-slate-600'}`}
                                 />
                                 {fieldError('name') && (
                                     <p className="text-red-500 text-xs mt-1">{fieldError('name')}</p>
@@ -80,8 +80,8 @@ export default function RegisterPage() {
                                 <input
                                     id="email" name="email" type="email" required
                                     placeholder="tu@email.com"
-                                    className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
-                                        ${fieldError('email') ? 'border-red-400 dark:border-red-500' : 'border-gray-300 dark:border-slate-600'}`}
+                                    className={`w-full px-4 py-3 border rounded-lg bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
+                                        ${fieldError('email') ? 'border-red-400 dark:border-red-500' : 'border-gray-400 dark:border-slate-600'}`}
                                 />
                                 {fieldError('email') && (
                                     <p className="text-red-500 text-xs mt-1">{fieldError('email')}</p>
@@ -96,8 +96,8 @@ export default function RegisterPage() {
                                 <input
                                     id="password" name="password" type="password" required
                                     placeholder="Mínimo 6 caracteres"
-                                    className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
-                                        ${fieldError('password') ? 'border-red-400 dark:border-red-500' : 'border-gray-300 dark:border-slate-600'}`}
+                                    className={`w-full px-4 py-3 border rounded-lg bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
+                                        ${fieldError('password') ? 'border-red-400 dark:border-red-500' : 'border-gray-400 dark:border-slate-600'}`}
                                 />
                                 {fieldError('password') && (
                                     <p className="text-red-500 text-xs mt-1">{fieldError('password')}</p>
@@ -112,8 +112,8 @@ export default function RegisterPage() {
                                 <input
                                     id="confirmPassword" name="confirmPassword" type="password" required
                                     placeholder="Repite la contraseña"
-                                    className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
-                                        ${fieldError('confirmPassword') ? 'border-red-400 dark:border-red-500' : 'border-gray-300 dark:border-slate-600'}`}
+                                    className={`w-full px-4 py-3 border rounded-lg bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
+                                        ${fieldError('confirmPassword') ? 'border-red-400 dark:border-red-500' : 'border-gray-400 dark:border-slate-600'}`}
                                 />
                                 {fieldError('confirmPassword') && (
                                     <p className="text-red-500 text-xs mt-1">{fieldError('confirmPassword')}</p>
