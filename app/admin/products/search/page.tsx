@@ -6,9 +6,9 @@ import { prisma } from "@/src/lib/prisma";
 async function searchProducts(searchTerm: string) {
     const products = await prisma.product.findMany({
         where: {
+            // MySQL es case-insensitive por defecto, no hace falta 'mode: insensitive' (eso era de PostgreSQL)
             name: {
                 contains: searchTerm,
-                mode: 'insensitive'
             }
         },
         include: {

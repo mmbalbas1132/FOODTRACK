@@ -3,7 +3,9 @@
     "allow": [
       "Bash(xargs grep:*)",
       "Bash(find /c/Users/mmbal/Desktop/Proyectos/FOODTRACK -path */store* -o -path */lib* -name *.ts -o -name *.tsx)",
-      "Bash(npx prisma:*)"
+      "Bash(npx prisma:*)",
+      "Bash(timeout 150 npx next build)",
+      "Bash(echo \"BUILD_EXIT:$?\")"
     ]
   }
 }
