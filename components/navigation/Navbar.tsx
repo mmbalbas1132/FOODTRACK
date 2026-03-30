@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { prisma } from '@/src/lib/prisma'
 import NavbarCategories from './NavbarCategories'
 import UserMenu from './UserMenu'
+import MobileMenu from './MobileMenu'
 
 // showCategories permite usar el mismo Navbar en la landing (sin tabs)
 // y en las páginas de pedido (con tabs de categorías)
@@ -27,19 +28,29 @@ export default async function Navbar({ showCategories = false }: NavbarProps) {
                     al eje de la página, independientemente de las anchuras laterales. */}
                 <div className="grid grid-cols-[auto_1fr_auto] items-center h-16 gap-4">
 
-                    {/* Col 1: Logo */}
-                    <Link
-                        href="/"
-                        className="flex items-center gap-2 text-white font-black text-xl shrink-0"
-                    >
-                        <span className="text-brand-primary text-2xl">🍔</span>
-                        <span>FOODTRACK</span>
-                    </Link>
+                    {/* Col 1: Logo + botón hamburguesa en móvil */}
+                    <div className="flex items-center gap-2 shrink-0">
+                        {/* Menú hamburguesa: solo visible en pantallas < md */}
+                        {showCategories && (
+                            <div className="md:hidden">
+                                <MobileMenu categories={categories} />
+                            </div>
+                        )}
+                        <Link
+                            href="/"
+                            className="flex items-center gap-2 text-white font-black text-xl"
+                        >
+                            <span className="text-brand-primary text-2xl">🍔</span>
+                            <span>FOODTRACK</span>
+                        </Link>
+                    </div>
 
-                    {/* Col 2: Tabs de categorías centradas — solo en páginas de pedido */}
+                    {/* Col 2: Tabs de categorías — ocultas en móvil, visibles en md+ */}
                     <div className="flex justify-center min-w-0">
                         {showCategories && (
-                            <NavbarCategories categories={categories} />
+                            <div className="hidden md:block">
+                                <NavbarCategories categories={categories} />
+                            </div>
                         )}
                     </div>
 
