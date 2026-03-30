@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-// En Next.js 14 Geist se importa desde su paquete propio (npm install geist).
-// A partir de Next.js 15 puede importarse directamente desde next/font/google.
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
+import { SessionProvider } from "next-auth/react";
+
+// En Next.js 14 Geist se importa desde su paquete propio (npm install geist).
+// GeistSans.variable expone --font-sans que globals.css aplica con @apply font-sans.
 
 export const metadata: Metadata = {
   title: "FOODTRACK - Sistema de Pedidos",
@@ -16,9 +18,15 @@ export default function RootLayout({
 }>) {
   return (
     // lang="es" para accesibilidad y SEO correcto.
-    // GeistSans.variable expone --font-sans que globals.css aplica con @apply font-sans.
     <html lang="es" className={GeistSans.variable}>
-      <body>{children}</body>
+      {/* SessionProvider hace disponible useSession() en toda la app.
+          Es un Context Provider que sincroniza el estado de sesión de NextAuth
+          entre todos los Client Components sin necesidad de prop drilling. */}
+      <body>
+        <SessionProvider>
+          {children}
+        </SessionProvider>
+      </body>
     </html>
   );
 }

@@ -26,6 +26,29 @@ export const SearchSchema = z.object({
                 .min(1, {message: 'La búsqueda no puede ir vacia'})
 })
 
+// RegisterSchema valida el formulario de registro de nuevos clientes.
+// .refine() en el nivel del objeto permite validaciones cruzadas entre campos
+// (ej: que password y confirmPassword coincidan).
+export const RegisterSchema = z.object({
+    name: z.string()
+        .trim()
+        .min(2, 'El nombre debe tener al menos 2 caracteres')
+        .max(80, 'El nombre no puede superar 80 caracteres'),
+    email: z.string()
+        .email('Introduce un email válido'),
+    password: z.string()
+        .min(6, 'La contraseña debe tener al menos 6 caracteres')
+        .max(100),
+    confirmPassword: z.string(),
+}).refine(
+    // Validación cruzada: los dos campos de contraseña deben coincidir
+    (data) => data.password === data.confirmPassword,
+    {
+        message: 'Las contraseñas no coinciden',
+        path: ['confirmPassword'], // el error se asocia al campo confirmPassword
+    }
+)
+
 export const ProductSchema = z.object({
     name: z.string()
         .trim()

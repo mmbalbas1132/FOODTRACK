@@ -5,7 +5,13 @@
       "Bash(find /c/Users/mmbal/Desktop/Proyectos/FOODTRACK -path */store* -o -path */lib* -name *.ts -o -name *.tsx)",
       "Bash(npx prisma:*)",
       "Bash(timeout 150 npx next build)",
-      "Bash(echo \"BUILD_EXIT:$?\")"
+      "Bash(echo \"BUILD_EXIT:$?\")",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":3000\\\\|:3001\")",
+      "Bash(xargs -I{} taskkill /PID {} /F)",
+      "Bash(findstr \":3000 \\\\|:3001 \")",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)"
     ]
   }
 }

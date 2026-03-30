@@ -7,38 +7,60 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// Roles del sistema: ADMIN gestiona productos/pedidos, CUSTOMER realiza pedidos
+enum Role {
+  ADMIN
+  CUSTOMER
+}
+
+// Usuario del sistema — tanto administradores como clientes registrados
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String   // almacenado como hash bcrypt, nunca en texto plano
+  role      Role     @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  orders    Order[]  // historial de pedidos del cliente
+}
+
 model Category {
-  id  Int   @id   @default(autoincrement())
-  name  String
-  slug  String
-  products  Product[]
+  id       Int       @id @default(autoincrement())
+  name     String
+  slug     String
+  products Product[]
 }
 
 model Product {
-  id  Int   @id   @default(autoincrement())
-  name  String
-  price Float
-  image String
-  categoryId  Int
-  category  Category @relation(fields: [categoryId], references: [id])
+  id         Int            @id @default(autoincrement())
+  name       String
+  price      Float
+  image      String
+  categoryId Int
+  category   Category       @relation(fields: [categoryId], references: [id])
   orderItems OrderProducts[]
 }
 
+// Order vincula a un User (cliente). userId es opcional para compatibilidad
+// con pedidos previos que no tenían autenticación.
 model Order {
-  id      Int   @id   @default(autoincrement())
-  name    String
-  total   Float
-  date    DateTime  @default(now())
-  status  Boolean   @default(false)
+  id            Int            @id @default(autoincrement())
+  name          String
+  total         Float
+  date          DateTime       @default(now())
+  status        Boolean        @default(false)
   orderReadyAt  DateTime?
   orderProducts OrderProducts[]
+  userId        Int?
+  user          User?          @relation(fields: [userId], references: [id])
 }
 
+// Tabla intermedia Order <-> Product (relación muchos-a-muchos con cantidad)
 model OrderProducts {
-  id      Int   @id   @default(autoincrement())
-  orderId Int
-  order   Order @relation(fields: [orderId], references: [id])
-  productId   Int
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId Int
   product   Product @relation(fields: [productId], references: [id])
   quantity  Int
 }
