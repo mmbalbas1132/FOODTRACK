@@ -11,7 +11,6 @@ export const config = {
     // Excluye archivos estáticos (_next, imágenes, favicon) para no añadir latencia.
     matcher: [
         '/admin/:path*',
-        '/order/:path*',
         '/cuenta/:path*',
     ],
 }

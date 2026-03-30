@@ -22,8 +22,9 @@ export const authConfig = {
                 return role === 'ADMIN'
             }
 
-            // Menú de pedidos y cuenta: requiere estar autenticado
-            if (path.startsWith('/order') || path.startsWith('/cuenta')) {
+            // Cuenta del cliente: requiere estar autenticado
+            // El menú de pedidos (/order) es público — no requiere login
+            if (path.startsWith('/cuenta')) {
                 return isLoggedIn
             }
 
