@@ -39,33 +39,33 @@ export default function RegisterPage() {
     const fieldError = (field: string) => errors[field]?.[0]
 
     return (
-        <div className="min-h-screen bg-brand-light flex flex-col pt-16">
+        <div className="min-h-screen bg-brand-light dark:bg-slate-900 flex flex-col pt-16">
             <Navbar />
 
             <div className="flex-1 flex items-center justify-center px-4 py-12">
                 <div className="w-full max-w-md">
-                    <div className="bg-white rounded-2xl shadow-lg p-8">
+                    <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-8">
 
                         <div className="text-center mb-8">
                             <span className="text-5xl">🍔</span>
-                            <h1 className="text-2xl font-black text-brand-dark mt-3">
+                            <h1 className="text-2xl font-black text-brand-dark dark:text-white mt-3">
                                 Crea tu cuenta
                             </h1>
-                            <p className="text-gray-500 mt-1">Únete a FOODTRACK y pide tu comida favorita</p>
+                            <p className="text-gray-500 dark:text-gray-400 mt-1">Únete a FOODTRACK y pide tu comida favorita</p>
                         </div>
 
                         <form action={handleSubmit} className="space-y-5">
 
                             {/* Campo Nombre */}
                             <div>
-                                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                                <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
                                     Nombre completo
                                 </label>
                                 <input
                                     id="name" name="name" type="text" required
                                     placeholder="Juan García"
-                                    className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-primary transition
-                                        ${fieldError('name') ? 'border-red-400' : 'border-gray-300'}`}
+                                    className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
+                                        ${fieldError('name') ? 'border-red-400 dark:border-red-500' : 'border-gray-300 dark:border-slate-600'}`}
                                 />
                                 {fieldError('name') && (
                                     <p className="text-red-500 text-xs mt-1">{fieldError('name')}</p>
@@ -74,14 +74,14 @@ export default function RegisterPage() {
 
                             {/* Campo Email */}
                             <div>
-                                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                                <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
                                     Email
                                 </label>
                                 <input
                                     id="email" name="email" type="email" required
                                     placeholder="tu@email.com"
-                                    className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-primary transition
-                                        ${fieldError('email') ? 'border-red-400' : 'border-gray-300'}`}
+                                    className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
+                                        ${fieldError('email') ? 'border-red-400 dark:border-red-500' : 'border-gray-300 dark:border-slate-600'}`}
                                 />
                                 {fieldError('email') && (
                                     <p className="text-red-500 text-xs mt-1">{fieldError('email')}</p>
@@ -90,14 +90,14 @@ export default function RegisterPage() {
 
                             {/* Campo Contraseña */}
                             <div>
-                                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+                                <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
                                     Contraseña
                                 </label>
                                 <input
                                     id="password" name="password" type="password" required
                                     placeholder="Mínimo 6 caracteres"
-                                    className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-primary transition
-                                        ${fieldError('password') ? 'border-red-400' : 'border-gray-300'}`}
+                                    className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
+                                        ${fieldError('password') ? 'border-red-400 dark:border-red-500' : 'border-gray-300 dark:border-slate-600'}`}
                                 />
                                 {fieldError('password') && (
                                     <p className="text-red-500 text-xs mt-1">{fieldError('password')}</p>
@@ -106,14 +106,14 @@ export default function RegisterPage() {
 
                             {/* Confirmar contraseña */}
                             <div>
-                                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+                                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
                                     Confirmar contraseña
                                 </label>
                                 <input
                                     id="confirmPassword" name="confirmPassword" type="password" required
                                     placeholder="Repite la contraseña"
-                                    className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-primary transition
-                                        ${fieldError('confirmPassword') ? 'border-red-400' : 'border-gray-300'}`}
+                                    className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary transition
+                                        ${fieldError('confirmPassword') ? 'border-red-400 dark:border-red-500' : 'border-gray-300 dark:border-slate-600'}`}
                                 />
                                 {fieldError('confirmPassword') && (
                                     <p className="text-red-500 text-xs mt-1">{fieldError('confirmPassword')}</p>
@@ -129,7 +129,7 @@ export default function RegisterPage() {
                             </button>
                         </form>
 
-                        <p className="text-center text-gray-500 text-sm mt-6">
+                        <p className="text-center text-gray-500 dark:text-gray-400 text-sm mt-6">
                             ¿Ya tienes cuenta?{' '}
                             <Link
                                 href="/login"

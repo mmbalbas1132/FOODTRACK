@@ -32,21 +32,21 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="min-h-screen bg-brand-light flex flex-col pt-16">
+        <div className="min-h-screen bg-brand-light dark:bg-slate-900 flex flex-col pt-16">
             <Navbar />
 
             <div className="flex-1 flex items-center justify-center px-4 py-12">
                 <div className="w-full max-w-md">
                     {/* Card del formulario */}
-                    <div className="bg-white rounded-2xl shadow-lg p-8">
+                    <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-8">
 
                         {/* Cabecera */}
                         <div className="text-center mb-8">
                             <span className="text-5xl">🍔</span>
-                            <h1 className="text-2xl font-black text-brand-dark mt-3">
+                            <h1 className="text-2xl font-black text-brand-dark dark:text-white mt-3">
                                 Bienvenido de nuevo
                             </h1>
-                            <p className="text-gray-500 mt-1">Inicia sesión en tu cuenta</p>
+                            <p className="text-gray-500 dark:text-gray-400 mt-1">Inicia sesión en tu cuenta</p>
                         </div>
 
                         {/* Mensaje de error */}
@@ -60,7 +60,7 @@ export default function LoginPage() {
                             <div>
                                 <label
                                     htmlFor="email"
-                                    className="block text-sm font-medium text-gray-700 mb-1"
+                                    className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
                                 >
                                     Email
                                 </label>
@@ -71,14 +71,14 @@ export default function LoginPage() {
                                     required
                                     autoComplete="email"
                                     placeholder="tu@email.com"
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition"
                                 />
                             </div>
 
                             <div>
                                 <label
                                     htmlFor="password"
-                                    className="block text-sm font-medium text-gray-700 mb-1"
+                                    className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
                                 >
                                     Contraseña
                                 </label>
@@ -89,7 +89,7 @@ export default function LoginPage() {
                                     required
                                     autoComplete="current-password"
                                     placeholder="••••••••"
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition"
                                 />
                             </div>
 
@@ -102,7 +102,7 @@ export default function LoginPage() {
                             </button>
                         </form>
 
-                        <p className="text-center text-gray-500 text-sm mt-6">
+                        <p className="text-center text-gray-500 dark:text-gray-400 text-sm mt-6">
                             ¿No tienes cuenta?{' '}
                             <Link
                                 href="/register"
