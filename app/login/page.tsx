@@ -60,7 +60,7 @@ export default function LoginPage() {
                             <div>
                                 <label
                                     htmlFor="email"
-                                    className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
+                                    className="block text-base font-semibold text-gray-700 dark:text-gray-200 mb-1"
                                 >
                                     Email
                                 </label>
@@ -71,14 +71,14 @@ export default function LoginPage() {
                                     required
                                     autoComplete="email"
                                     placeholder="tu@email.com"
-                                    className="w-full px-4 py-3 border border-gray-400 dark:border-slate-600 rounded-lg bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border-2 border-gray-400 dark:border-slate-600 rounded-lg bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition"
                                 />
                             </div>
 
                             <div>
                                 <label
                                     htmlFor="password"
-                                    className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1"
+                                    className="block text-base font-semibold text-gray-700 dark:text-gray-200 mb-1"
                                 >
                                     Contraseña
                                 </label>
@@ -89,7 +89,7 @@ export default function LoginPage() {
                                     required
                                     autoComplete="current-password"
                                     placeholder="••••••••"
-                                    className="w-full px-4 py-3 border border-gray-400 dark:border-slate-600 rounded-lg bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition"
+                                    className="w-full px-4 py-3 border-2 border-gray-400 dark:border-slate-600 rounded-lg bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition"
                                 />
                             </div>
 

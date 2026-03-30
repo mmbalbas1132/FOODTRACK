@@ -58,7 +58,7 @@ export default function RegisterPage() {
 
                             {/* Campo Nombre */}
                             <div>
-                                <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+                                <label htmlFor="name" className="block text-base font-semibold text-gray-700 dark:text-gray-200 mb-1">
                                     Nombre completo
                                 </label>
                                 <input
@@ -74,7 +74,7 @@ export default function RegisterPage() {
 
                             {/* Campo Email */}
                             <div>
-                                <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+                                <label htmlFor="email" className="block text-base font-semibold text-gray-700 dark:text-gray-200 mb-1">
                                     Email
                                 </label>
                                 <input
@@ -90,7 +90,7 @@ export default function RegisterPage() {
 
                             {/* Campo Contraseña */}
                             <div>
-                                <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+                                <label htmlFor="password" className="block text-base font-semibold text-gray-700 dark:text-gray-200 mb-1">
                                     Contraseña
                                 </label>
                                 <input
@@ -106,7 +106,7 @@ export default function RegisterPage() {
 
                             {/* Confirmar contraseña */}
                             <div>
-                                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+                                <label htmlFor="confirmPassword" className="block text-base font-semibold text-gray-700 dark:text-gray-200 mb-1">
                                     Confirmar contraseña
                                 </label>
                                 <input
