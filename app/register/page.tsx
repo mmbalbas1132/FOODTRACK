@@ -48,7 +48,7 @@ export default function RegisterPage() {
 
                         <div className="text-center mb-8">
                             <span className="text-5xl">🍔</span>
-                            <h1 className="text-2xl font-black text-brand-dark dark:text-white mt-3">
+                            <h1 className="text-3xl font-black text-brand-dark dark:text-white mt-3">
                                 Crea tu cuenta
                             </h1>
                             <p className="text-gray-500 dark:text-gray-400 mt-1">Únete a FOODTRACK y pide tu comida favorita</p>
